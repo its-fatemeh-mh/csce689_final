@@ -1,4 +1,4 @@
-# Micro-narratives: preparing to collect information about yourself
+# Eliciting How People Prepare to Self-Track: Design of an AI-Assisted Method
 
 The micro-narrative workflow from Skeggs et al. (CHI '25, Appendix A), with a collection prompt structured after Jacobsen et al.'s chatbot (CHI '25).
 
@@ -36,4 +36,4 @@ All prompts are plain text files. Edit them and click Restart (or refresh the pa
 - **Changing the extraction keys:** if you rename or add keys, update `DECISIONS` / `SUBFIELDS` at the top of `pipeline.py`. Those lists turn the JSON into the `{answers}` list.
 - **Model and provider:** the default is Claude (`provider: anthropic`, `name: claude-opus-5-5` in `config.yaml`). With Claude, the extraction and story steps use structured outputs: `EXTRACTION_SCHEMA` and `NARRATIVE_SCHEMA` in `pipeline.py` guarantee valid JSON in the expected shape. If you change the extraction keys, update the schema too.
 - **Using OpenAI:** set `provider: openai` and `name: gpt-4o` in `config.yaml`, and set `OPENAI_API_KEY` instead of the Anthropic key. OpenAI uses JSON mode, so the shape comes from the prompt alone. Both papers used `gpt-4o-2024-05-13`.
-- **Trying it without a key:** `provider: mock` lets you click through using placeholder replies.
+
