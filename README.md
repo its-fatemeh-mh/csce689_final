@@ -7,6 +7,19 @@ The micro-narrative workflow from Skeggs et al. (CHI '25, Appendix A), with a co
 3. **Narrative Creation.** One story is written per persona (Formal, Friend), and the participant picks one.
 4. **Adaptation.** The participant asks for changes until they accept the story.
 
+## Files
+
+| File | What it does |
+|---|---|
+| `app.py` | The Streamlit interface: the chat, the persona choice and the adaptation loop. It resumes a session from `?session=...` in the URL, and `?debug=1` adds the debug sidebar. |
+| `pipeline.py` | The four steps of the workflow. The `Session` class holds a participant's state, fills the prompt templates, calls the model at each step and saves the session to `outputs/`. It also holds the extraction keys and the JSON schemas. |
+| `llm.py` | A small wrapper that gives Anthropic and OpenAI the same interface. It also parses the model's JSON replies. |
+| `config.yaml` | Settings: the model and provider, the prompt file paths, the personas and the turn limit. |
+| `requirements.txt` | The Python packages to install. |
+| `prompts/` | The prompt text for each step and persona (see [Change the prompts](#change-the-prompts)). |
+| `outputs/` | Where saved sessions go. |
+| `report.pdf` | The project report. |
+
 ## Run it
 
 ```bash
@@ -36,4 +49,3 @@ All prompts are plain text files. Edit them and click Restart (or refresh the pa
 - **Changing the extraction keys:** if you rename or add keys, update `DECISIONS` / `SUBFIELDS` at the top of `pipeline.py`. Those lists turn the JSON into the `{answers}` list.
 - **Model and provider:** the default is Claude (`provider: anthropic`, `name: claude-opus-5-5` in `config.yaml`). With Claude, the extraction and story steps use structured outputs: `EXTRACTION_SCHEMA` and `NARRATIVE_SCHEMA` in `pipeline.py` guarantee valid JSON in the expected shape. If you change the extraction keys, update the schema too.
 - **Using OpenAI:** set `provider: openai` and `name: gpt-4o` in `config.yaml`, and set `OPENAI_API_KEY` instead of the Anthropic key. OpenAI uses JSON mode, so the shape comes from the prompt alone. Both papers used `gpt-4o-2024-05-13`.
-- **Trying it without a key:** `provider: mock` lets you click through using placeholder replies.

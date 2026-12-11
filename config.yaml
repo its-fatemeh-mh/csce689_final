@@ -1,7 +1,7 @@
 # Settings. The prompts themselves are plain text files in prompts/.
 
 model:
-  provider: anthropic     # anthropic | openai | mock (mock = no API key, placeholder replies)
+  provider: anthropic     # anthropic | openai
   name: claude-opus-5-5   # needs ANTHROPIC_API_KEY; extraction and stories use structured outputs (JSON schemas in pipeline.py)
   # For OpenAI:  provider: openai   name: gpt-4o   (needs OPENAI_API_KEY)
   # Both papers used the snapshot gpt-4o-2024-05-13; set it here if your account still has it.

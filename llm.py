@@ -1,4 +1,4 @@
-"""Small wrapper so the pipeline can use OpenAI, Anthropic, or an offline mock.
+"""Small wrapper so the pipeline can use OpenAI or Anthropic.
 API keys come from the environment: OPENAI_API_KEY or ANTHROPIC_API_KEY."""
 import json
 import os
@@ -15,8 +15,6 @@ class LLM:
         elif provider == "anthropic":
             import anthropic
             self.client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
-        elif provider == "mock":
-            self.client = None
         else:
             raise ValueError(f"Unknown provider: {provider}")
 
@@ -25,8 +23,6 @@ class LLM:
         schema: optional JSON schema. With Anthropic it is enforced through structured outputs
         (output_config.format); with OpenAI, JSON mode is used and the prompt describes the shape."""
         temp = self.temperature if temperature is None else temperature
-        if self.provider == "mock":
-            return _mock(system, messages, json_mode)
         if self.provider == "openai":
             msgs = ([{"role": "system", "content": system}] if system else []) + messages
             kw = {"response_format": {"type": "json_object"}} if json_mode else {}
@@ -67,18 +63,3 @@ def parse_json(raw):
             return json.loads(m.group(0))
         raise ValueError(f"Model did not return JSON:\n{raw}")
 
-
-# ---------------------------------------------------------------- offline mock
-def _mock(system, messages, json_mode):
-    text = (system or "") + "".join(m["content"] for m in messages)
-    if "expert extraction algorithm" in text:
-        d = {"what": "(mock)", "why_how": "(mock)", "how_knew": None, "challenges": "(mock)", "could_help": None}
-        return json.dumps({"experience": "(mock experience)", "goal": d, "tool": d, "recorded": d,
-                           "measured": {k: None for k in d}, "timing": d,
-                           "changes": {"what": "(mock change)", "why": "(mock reason)"}})
-    if "output_scenario" in text:
-        return json.dumps({"output_scenario": "(mock story) I started writing down ..."})
-    if "adapt a scenario" in text:
-        return "(mock revised story) I started writing down ..."
-    n_user = sum(1 for m in messages if m["role"] == "user")
-    return "FINISHED" if n_user >= 3 else "(mock) Thanks. Can you describe that in more detail?"
