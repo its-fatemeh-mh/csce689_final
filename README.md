@@ -1,4 +1,4 @@
-# Micro-narratives: preparing to collect information about yourself
+# Eliciting How People Prepare to Self-Track: Design of an AI-Assisted Method
 
 The micro-narrative workflow from Skeggs et al. (CHI '25, Appendix A), with a collection prompt structured after Jacobsen et al.'s chatbot (CHI '25).
 
