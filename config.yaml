@@ -1,0 +1,24 @@
+# Settings. The prompts themselves are plain text files in prompts/.
+
+model:
+  provider: anthropic     # anthropic | openai | mock (mock = no API key, placeholder replies)
+  name: claude-opus-5-5   # needs ANTHROPIC_API_KEY; extraction and stories use structured outputs (JSON schemas in pipeline.py)
+  # For OpenAI:  provider: openai   name: gpt-4o   (needs OPENAI_API_KEY)
+  # Both papers used the snapshot gpt-4o-2024-05-13; set it here if your account still has it.
+  temperature: 0.7        # collection, narrative and adaptation
+  max_tokens: 1000
+
+prompts:
+  opening_message: prompts/opening_message.txt
+  collection: prompts/collection.txt
+  extraction: prompts/extraction.txt
+  narrative: prompts/narrative.txt
+  adaptation: prompts/adaptation.txt
+
+# One story version is generated per persona, in this order.
+personas:
+  Formal: prompts/personas/formal.txt
+  Friend: prompts/personas/friend.txt
+
+# Safety net in case the model never writes FINISHED.
+max_participant_turns: 25

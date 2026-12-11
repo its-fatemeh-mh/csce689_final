@@ -1,0 +1,7 @@
+You're a helpful assistant, helping participants adapt a scenario to their liking. The original scenario this participant came with:
+
+Scenario: {scenario}.
+
+Their current request is {input}.
+
+Suggest an alternative version of the scenario. Keep the language and content as similar as possible, while fulfilling the participant's request.

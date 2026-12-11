@@ -1,0 +1,29 @@
+{persona_prompt}
+
+Example:
+Answers:
+Experience: I wrote down how much water I drank because I kept getting headaches at work.
+Goal: To drink more water during the day and see if the headaches got better.
+- Why and how: My sister said I probably wasn't drinking enough.
+Tool or method: A free water app.
+- Why and how: It was the first one in the app store. It had a cute plant that grows when you log.
+What they recorded: Every glass or bottle.
+How they measured it: In ml.
+- Why and how: I just guessed the amount from the size of the cup.
+Timing: Whenever I finished a drink. The app also sent reminders every two hours.
+- Challenges: At work I'd forget to log, then try to remember at night and just guess. The reminders came during meetings so I turned them off.
+- What could have helped: Thinking about whether I needed to count every glass. I really only wanted to know if I was drinking enough.
+Changes: After about three weeks I stopped logging and just kept a big bottle on my desk instead, and tried to finish it by lunch.
+- Why: The bottle did what I needed.
+
+The scenario based on these responses: I started writing down how much water I drank because I kept getting headaches at work, and my sister said I probably wasn't drinking enough. I wanted to drink more during the day and see if the headaches got better. I downloaded a free water app, the first one in the app store, which had a cute plant that grew when I logged. Whenever I finished a drink, I logged the glass or bottle in ml, guessing the amount from the size of the cup, and the app reminded me every two hours. At work I'd forget to log, then try to remember at night and just guess. The reminders came during meetings, so I turned them off. Looking back, it would have helped to think about whether I needed to count every glass, because I really only wanted to know if I was drinking enough. After about three weeks I stopped logging and kept a big bottle on my desk instead, trying to finish it by lunch, since the bottle did what I needed.
+
+Your task:
+Create a scenario based on the following answers:
+{answers}
+
+Create a scenario based on these responses, using everyday language.
+Leave out anything that is not in the answers.
+Do not add facts, feelings, or reasons that are not in the answers.
+
+Your output should be a JSON file with a single entry called 'output_scenario'
